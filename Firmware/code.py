@@ -1,4 +1,3 @@
-#I just modifed the code from the example. Please dont ban me? idk maybe you will :(
 import keypad
 import touchio
 from microcontroller import pin
@@ -7,6 +6,7 @@ from kmk.extensions.media_keys import MediaKeys
 from kmk.keys import KC
 from kmk.kmk_keyboard import KMKKeyboard
 from kmk.modules.encoder import EncoderHandler
+from kmk.modules.layers import Layers
 from kmk.modules.midi import MidiKeys
 from kmk.modules.tapdance import TapDance
 from kmk.scanners import Scanner
@@ -35,7 +35,8 @@ class TouchScanner(Scanner):
 
 keyboard = KMKKeyboard()
 
-# Initialize modules/extensions before referencing their keycodes (KC.TD, KC.MIDI_NOTE, KC.VOLU)
+# Initialize modules/extensions before referencing their keycodes
+layers = Layers()
 tap_dance = TapDance()
 midi = MidiKeys()
 media_keys = MediaKeys()
@@ -94,7 +95,7 @@ encoder.map = [
 ]
 
 keyboard.extensions = [media_keys]
-keyboard.modules = [midi, encoder, tap_dance]
+keyboard.modules = [layers, midi, encoder, tap_dance]
 
 if __name__ == '__main__':
     keyboard.go()
